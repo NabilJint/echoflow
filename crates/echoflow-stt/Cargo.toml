@@ -1,0 +1,15 @@
+[package]
+name = "echoflow-stt"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+whisper-rs = { git = "https://codeberg.org/tazz4843/whisper-rs", rev = "129b9826dc8c385f6a28198bdc4f8a275385fe85" }
+thiserror = "2"
+
+[features]
+default = []
+metal = ["whisper-rs/metal"]
+cuda = ["whisper-rs/cuda"]
+vulkan = ["whisper-rs/vulkan"]

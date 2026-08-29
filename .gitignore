@@ -1,0 +1,20 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Rust
+/target
+
+# Frontend (frontend/)
+frontend/node_modules
+frontend/build
+frontend/.svelte-kit
+frontend/package
+frontend/vite.config.js.timestamp-*
+frontend/vite.config.ts.timestamp-*
+
+# Bundled STT model: ~148MB, too large for plain git.
+# TODO(spec 2, Coding standards & tooling): decide how contributors fetch this
+# (Git LFS, or a fetch script run before `cargo build`) and document it there.
+crates/echoflow-app/resources/*.bin
