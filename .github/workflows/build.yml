@@ -21,7 +21,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libasound2-dev
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libasound2-dev libfuse2
 
       - name: Install Rust (pinned via rust-toolchain.toml)
         uses: dtolnay/rust-toolchain@stable
@@ -65,4 +65,11 @@ jobs:
       - name: tauri build
         working-directory: crates/echoflow-app
         shell: bash
+        # GitHub's Ubuntu runners don't have kernel FUSE enabled, and
+        # linuxdeploy (used to build the AppImage target) is itself an
+        # AppImage that needs FUSE to run. Falling back to extract-and-run
+        # avoids needing FUSE at all; this is Tauri/linuxdeploy's own
+        # documented workaround for CI.
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
         run: ../../frontend/node_modules/.bin/tauri build --debug
