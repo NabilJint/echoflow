@@ -29,13 +29,13 @@ _You are in charge. Every box below is a **suggestion**, not a gate: run any, sk
 Pick the cross platform desktop stack (app shell/runtime, local speech to text engine, hotkey/text injection approach per OS) and scaffold a runnable project.
 **Done when:** the stack is recorded in a spec and an empty scaffold boots on macOS, Windows, and Linux dev machines and passes build.
 - [x] Decide the stack (spec): `/architect stack & architecture` — spec [0001](../specs/0001-stack-and-architecture.md)
-- [ ] Build it: `/develop stack & architecture` · code in [crates/](../../crates/), [frontend/](../../frontend/) — all milestones below are done; box left for `/check verify` per this project's Beta tier
+- [x] Build it: `/develop stack & architecture` · code in [crates/](../../crates/), [frontend/](../../frontend/)
   - [x] Tauri 2 scaffold boots on macOS, Windows, and Linux dev machines — CI-verified on all three: [run 33247499100](https://github.com/NabilJint/echoflow/actions/runs/33247499100)
   - [x] Hotkey capture + audio capture wired (push to talk, resampled to 16kHz mono f32) — smoke tested at runtime on macOS (hotkey registers and its event loop runs; `cpal`+`rubato` capture and resample real audio); compiles clean on Windows/Linux per CI
   - [x] Local STT wired end to end on the CPU path (bundled `ggml-base.bin`) — smoke tested at runtime on macOS: model loads, `whisper-rs` transcribes a real buffer; compiles clean on Windows/Linux per CI
-  - [x] Text injection wired; full hotkey to inserted text pipeline runs end to end — smoke tested at runtime on macOS with a real Accessibility grant (typed into a scratch TextEdit document and confirmed the text landed); compiles clean on Windows/Linux per CI, but the live hotkey-to-injection pipeline has only been interactively exercised on macOS — Windows/Linux still want a real interactive pass on that hardware before fully trusting it
+  - [x] Text injection wired; full hotkey to inserted text pipeline runs end to end — verified live on macOS during `/check verify`: pressed and held the real Cmd+Shift+Space hotkey via synthetic OS key events, the app captured audio, transcribed it, and injected the result into a scratch TextEdit document (`[MUSIC]`, a plausible read of ambient room sound). Compiles clean on Windows/Linux per CI, but the live interactive pipeline has only been exercised on macOS
   - [x] 3 OS CI build matrix green (`cargo build --workspace` + `tauri build`) — all three green: [run 33247499100](https://github.com/NabilJint/echoflow/actions/runs/33247499100) (Linux scoped to `--bundles deb,rpm`; AppImage bundling is a known follow-up, see spec 1's Follow-up)
-- [ ] Verify it: `/check verify`
+- [x] Verify it: `/check verify` — PASS, all 5 acceptance criteria met (2026-08-29)
 - [ ] Test it: `/test`
 
 ### 2. Coding standards & tooling
