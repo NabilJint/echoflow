@@ -13,8 +13,13 @@ jobs:
 
       - name: Install Rust (pinned via rust-toolchain.toml)
         uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+
+      # dtolnay/rust-toolchain's `components:` input silently failed to
+      # install rustfmt on a real run here ("cargo-fmt is not installed"
+      # despite "downloading 3 components"); installing explicitly instead
+      # of trusting that input.
+      - name: Install rustfmt + clippy
+        run: rustup component add rustfmt clippy
 
       - uses: actions/cache@v4
         with:
