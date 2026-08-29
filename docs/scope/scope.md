@@ -11,7 +11,7 @@ _You are in charge. Every box below is a **suggestion**, not a gate: run any, sk
 
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
-| 1 | Stack & architecture | Foundation | in-progress |
+| 1 | Stack & architecture | Foundation | done |
 | 2 | Coding standards & tooling | Foundation | planned |
 | 3 | Local data model | Foundation | planned |
 | 4 | Design system & glass UI foundation | Foundation | planned |
@@ -36,7 +36,7 @@ Pick the cross platform desktop stack (app shell/runtime, local speech to text e
   - [x] Text injection wired; full hotkey to inserted text pipeline runs end to end — verified live on macOS during `/check verify`: pressed and held the real Cmd+Shift+Space hotkey via synthetic OS key events, the app captured audio, transcribed it, and injected the result into a scratch TextEdit document (`[MUSIC]`, a plausible read of ambient room sound). Compiles clean on Windows/Linux per CI, but the live interactive pipeline has only been exercised on macOS
   - [x] 3 OS CI build matrix green (`cargo build --workspace` + `tauri build`) — all three green: [run 33247499100](https://github.com/NabilJint/echoflow/actions/runs/33247499100) (Linux scoped to `--bundles deb,rpm`; AppImage bundling is a known follow-up, see spec 1's Follow-up)
 - [x] Verify it: `/check verify` — PASS, all 5 acceptance criteria met (2026-08-29)
-- [ ] Test it: `/test`
+- [x] Test it: `/test` — 13 tests passing across `echoflow-audio` (push_mono/resample logic), `echoflow-hotkey` (default combo + live translate), `echoflow-stt` (model load error path; 2 more `#[ignore]`d, need the bundled model, both pass locally)
 
 ### 2. Coding standards & tooling
 Capture conventions, then install lint, format, and pre-commit enforcement from the real scaffolded project.

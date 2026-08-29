@@ -61,3 +61,52 @@ impl Hotkey {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_push_to_talk_is_space_with_the_platform_modifiers() {
+        let hotkey = default_push_to_talk();
+
+        assert_eq!(hotkey.key, Code::Space);
+        #[cfg(target_os = "macos")]
+        assert_eq!(hotkey.mods, Modifiers::SUPER | Modifiers::SHIFT);
+        #[cfg(not(target_os = "macos"))]
+        assert_eq!(hotkey.mods, Modifiers::CONTROL | Modifiers::SHIFT);
+    }
+
+    #[test]
+    fn default_push_to_talk_returns_the_same_hotkey_id_every_call() {
+        // `HotKey::id()` is derived from mods+key, so two calls building the
+        // same combo must agree; the app relies on this to keep re-deriving
+        // the id instead of storing it.
+        assert_eq!(default_push_to_talk().id(), default_push_to_talk().id());
+    }
+
+    #[test]
+    fn translate_maps_registered_events_and_ignores_other_hotkeys() {
+        let hotkey = Hotkey::register(default_push_to_talk())
+            .expect("failed to register the push to talk hotkey for this test");
+
+        let pressed = GlobalHotKeyEvent {
+            id: hotkey.id(),
+            state: HotKeyState::Pressed,
+        };
+        let released = GlobalHotKeyEvent {
+            id: hotkey.id(),
+            state: HotKeyState::Released,
+        };
+        let other_hotkey = GlobalHotKeyEvent {
+            id: hotkey.id().wrapping_add(1),
+            state: HotKeyState::Pressed,
+        };
+
+        assert_eq!(hotkey.translate(&pressed), Some(HotkeyEvent::Pressed));
+        assert_eq!(hotkey.translate(&released), Some(HotkeyEvent::Released));
+        assert_eq!(hotkey.translate(&other_hotkey), None);
+
+        hotkey.unregister().expect("failed to unregister test hotkey");
+    }
+}

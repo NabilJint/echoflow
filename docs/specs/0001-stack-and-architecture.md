@@ -1,6 +1,6 @@
 # 0001: Stack and architecture
 
-**Status**: In Progress
+**Status**: Accepted
 **Date**: 2026-08-29
 **Feature**: [Stack & architecture](../scope/scope.md#1-stack--architecture--needs-a-decision)
 **Build approach**: Tracer Bullet (prove the whole hotkey to inserted text pipeline end to end before thickening any one part of it)

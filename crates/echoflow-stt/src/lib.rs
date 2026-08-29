@@ -50,3 +50,48 @@ impl SpeechToText {
         Ok(text.trim().to_string())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+
+    /// The bundled model lives in echoflow-app's resources dir and is
+    /// gitignored (see .gitignore: it's ~148MB, fetched by CI or by hand,
+    /// not committed). These tests are `#[ignore]`d so a normal `cargo test`
+    /// run doesn't fail on a clean checkout; run with
+    /// `cargo test -p echoflow-stt -- --ignored` once the model is present.
+    fn bundled_model_path() -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../echoflow-app/resources/ggml-base.bin")
+    }
+
+    #[test]
+    #[ignore = "needs the bundled ggml-base.bin model on disk"]
+    fn load_reads_the_bundled_model_without_error() {
+        SpeechToText::load(&bundled_model_path()).expect("model should load");
+    }
+
+    #[test]
+    #[ignore = "needs the bundled ggml-base.bin model on disk"]
+    fn transcribe_of_silence_returns_without_panicking() {
+        let stt = SpeechToText::load(&bundled_model_path()).expect("model should load");
+        let silence = vec![0.0f32; 16_000]; // 1s at 16kHz
+        let text = stt
+            .transcribe(&silence, Some("en"))
+            .expect("transcribing silence should not error");
+        // whisper.cpp's own convention for a silent/no-speech buffer; this
+        // pins the observed behavior so a regression (panic, garbage output,
+        // or a changed convention) is caught.
+        assert!(
+            text.is_empty() || text.contains("BLANK_AUDIO") || text.contains("MUSIC"),
+            "unexpected transcription of silence: {text:?}"
+        );
+    }
+
+    #[test]
+    fn load_reports_an_error_for_a_missing_model_file() {
+        let missing = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("no-such-model.bin");
+        assert!(SpeechToText::load(&missing).is_err());
+    }
+}
