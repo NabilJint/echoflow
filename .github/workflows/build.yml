@@ -62,14 +62,19 @@ jobs:
         shell: bash
         run: cargo build --workspace
 
+      # AppImage bundling fails on GitHub's Ubuntu runner: linuxdeploy (which
+      # builds the AppImage target) is itself an AppImage and needs FUSE to
+      # run. Installing libfuse2 and forcing APPIMAGE_EXTRACT_AND_RUN=1 (the
+      # documented workaround) did not fix it and Tauri's bundler swallows
+      # linuxdeploy's real error, so this is a known follow-up rather than a
+      # blind guessing loop. deb and rpm both build cleanly and are real
+      # working Linux bundles, so Linux CI is scoped to those for now.
       - name: tauri build
         working-directory: crates/echoflow-app
         shell: bash
-        # GitHub's Ubuntu runners don't have kernel FUSE enabled, and
-        # linuxdeploy (used to build the AppImage target) is itself an
-        # AppImage that needs FUSE to run. Falling back to extract-and-run
-        # avoids needing FUSE at all; this is Tauri/linuxdeploy's own
-        # documented workaround for CI.
-        env:
-          APPIMAGE_EXTRACT_AND_RUN: "1"
-        run: ../../frontend/node_modules/.bin/tauri build --debug
+        run: |
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ]; then
+            ../../frontend/node_modules/.bin/tauri build --debug --bundles deb,rpm
+          else
+            ../../frontend/node_modules/.bin/tauri build --debug
+          fi
