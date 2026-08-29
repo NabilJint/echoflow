@@ -107,6 +107,8 @@ mod tests {
         assert_eq!(hotkey.translate(&released), Some(HotkeyEvent::Released));
         assert_eq!(hotkey.translate(&other_hotkey), None);
 
-        hotkey.unregister().expect("failed to unregister test hotkey");
+        hotkey
+            .unregister()
+            .expect("failed to unregister test hotkey");
     }
 }

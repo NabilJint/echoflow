@@ -7,7 +7,10 @@ use tauri::Manager;
 
 fn model_path(app: &tauri::AppHandle) -> PathBuf {
     app.path()
-        .resolve("resources/ggml-base.bin", tauri::path::BaseDirectory::Resource)
+        .resolve(
+            "resources/ggml-base.bin",
+            tauri::path::BaseDirectory::Resource,
+        )
         .expect("bundled ggml-base.bin resource is missing")
 }
 

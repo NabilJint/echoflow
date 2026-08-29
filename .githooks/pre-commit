@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Lint + format + typecheck gate, per AGENTS.md's ## Tooling.
+# Installed via: git config core.hooksPath .githooks
+set -euo pipefail
+
+echo "pre-commit: cargo fmt --check"
+cargo fmt --check
+
+echo "pre-commit: cargo clippy --workspace"
+cargo clippy --workspace --all-targets -- -D warnings
+
+if git diff --cached --name-only | grep -q '^frontend/'; then
+  echo "pre-commit: frontend lint + format + typecheck"
+  pnpm --dir frontend run lint
+  pnpm --dir frontend run format:check
+  pnpm --dir frontend run check
+fi
+
+echo "pre-commit: all checks passed"

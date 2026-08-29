@@ -6,7 +6,9 @@ use std::sync::{Arc, Mutex};
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{Sample, SampleFormat, Stream};
-use rubato::{Resampler, SincFixedIn, SincInterpolationParameters, SincInterpolationType, WindowFunction};
+use rubato::{
+    Resampler, SincFixedIn, SincInterpolationParameters, SincInterpolationType, WindowFunction,
+};
 
 pub const TARGET_SAMPLE_RATE: u32 = 16_000;
 
@@ -84,9 +86,7 @@ impl Recorder {
                 return Err(AudioError::DefaultStreamConfig(
                     cpal::DefaultStreamConfigError::StreamTypeNotSupported,
                 ))
-                .map_err(|_: AudioError| {
-                    panic!("unsupported sample format: {other:?}")
-                })
+                .map_err(|_: AudioError| panic!("unsupported sample format: {other:?}"))
             }
         };
 
@@ -115,9 +115,10 @@ fn push_mono(buf: &Arc<Mutex<Vec<f32>>>, data: &[f32], channels: usize) {
     if channels <= 1 {
         out.extend_from_slice(data);
     } else {
-        out.extend(data.chunks(channels).map(|frame| {
-            frame.iter().sum::<f32>() / frame.len() as f32
-        }));
+        out.extend(
+            data.chunks(channels)
+                .map(|frame| frame.iter().sum::<f32>() / frame.len() as f32),
+        );
     }
 }
 
@@ -201,7 +202,7 @@ mod tests {
         let output = resample(&input, 48_000, TARGET_SAMPLE_RATE)
             .expect("downsampling 48kHz -> 16kHz should not fail");
         let expected = 16_000;
-        let diff = (output.len() as i64 - expected as i64).abs();
+        let diff = (output.len() as i64 - expected).abs();
         assert!(
             diff <= expected / 20, // within 5%
             "expected roughly {expected} samples at 16kHz, got {}",
@@ -215,7 +216,7 @@ mod tests {
         let output = resample(&input, 8_000, TARGET_SAMPLE_RATE)
             .expect("upsampling 8kHz -> 16kHz should not fail");
         let expected = 16_000;
-        let diff = (output.len() as i64 - expected as i64).abs();
+        let diff = (output.len() as i64 - expected).abs();
         assert!(
             diff <= expected / 20, // within 5%
             "expected roughly {expected} samples at 16kHz, got {}",
@@ -226,8 +227,8 @@ mod tests {
     #[test]
     fn resample_of_silence_stays_silent() {
         let input = vec![0.0f32; 48_000];
-        let output = resample(&input, 48_000, TARGET_SAMPLE_RATE)
-            .expect("resampling should not fail");
+        let output =
+            resample(&input, 48_000, TARGET_SAMPLE_RATE).expect("resampling should not fail");
         assert!(
             output.iter().all(|s| s.abs() < 1e-4),
             "resampling silence should not introduce non-zero energy"

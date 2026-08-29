@@ -20,10 +20,8 @@ impl SpeechToText {
     /// Loads the GGML model bundled at `model_path` (the app's own resource
     /// directory; never downloaded, so the pipeline makes no network calls).
     pub fn load(model_path: &Path) -> Result<Self, SttError> {
-        let context = WhisperContext::new_with_params(
-            model_path,
-            WhisperContextParameters::default(),
-        )?;
+        let context =
+            WhisperContext::new_with_params(model_path, WhisperContextParameters::default())?;
         Ok(Self { context })
     }
 
@@ -62,8 +60,7 @@ mod tests {
     /// run doesn't fail on a clean checkout; run with
     /// `cargo test -p echoflow-stt -- --ignored` once the model is present.
     fn bundled_model_path() -> PathBuf {
-        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../echoflow-app/resources/ggml-base.bin")
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../echoflow-app/resources/ggml-base.bin")
     }
 
     #[test]
