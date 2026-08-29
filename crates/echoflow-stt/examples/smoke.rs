@@ -16,6 +16,8 @@ fn main() {
     // 1 second of silence at 16kHz mono; enough to prove the whisper.cpp
     // pipeline runs without crashing and returns without panicking.
     let silence = vec![0.0f32; 16_000];
-    let text = stt.transcribe(&silence, Some("en")).expect("transcribe failed");
+    let text = stt
+        .transcribe(&silence, Some("en"))
+        .expect("transcribe failed");
     println!("transcribed (expect empty/near-empty for silence): {text:?}");
 }

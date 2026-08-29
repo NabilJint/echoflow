@@ -9,6 +9,7 @@ pub use enigo::InputError;
 /// macOS requires the Accessibility permission to be granted; Wayland
 /// support is experimental (see spec 1, Text injection).
 pub fn insert_text_at_cursor(text: &str) -> Result<(), InputError> {
-    let mut enigo = Enigo::new(&Settings::default()).map_err(|_| InputError::Simulate("failed to init enigo"))?;
+    let mut enigo = Enigo::new(&Settings::default())
+        .map_err(|_| InputError::Simulate("failed to init enigo"))?;
     enigo.text(text)
 }

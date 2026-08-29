@@ -13,3 +13,7 @@ default = []
 metal = ["whisper-rs/metal"]
 cuda = ["whisper-rs/cuda"]
 vulkan = ["whisper-rs/vulkan"]
+
+[[example]]
+name = "echoflow_stt_smoke"
+path = "examples/smoke.rs"

@@ -12,7 +12,7 @@ _You are in charge. Every box below is a **suggestion**, not a gate: run any, sk
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | 1 | Stack & architecture | Foundation | done |
-| 2 | Coding standards & tooling | Foundation | planned |
+| 2 | Coding standards & tooling | Foundation | done |
 | 3 | Local data model | Foundation | planned |
 | 4 | Design system & glass UI foundation | Foundation | planned |
 | 5 | Core dictation loop | Slice 1 | planned |
@@ -41,7 +41,10 @@ Pick the cross platform desktop stack (app shell/runtime, local speech to text e
 ### 2. Coding standards & tooling
 Capture conventions, then install lint, format, and pre-commit enforcement from the real scaffolded project.
 **Done when:** root `AGENTS.md` reflects the real stack, and lint/format/pre-commit run clean.
-- [ ] Capture conventions + tooling choices: `/audit`
+- [x] Capture conventions + tooling choices: `/audit` — root [AGENTS.md](../../AGENTS.md) written, tooling choices recorded (rustfmt+clippy, ESLint+Prettier, pre-commit gate, extend CI)
+- [x] Install it: `/develop coding standards & tooling` · code in [rustfmt.toml](../../rustfmt.toml), [.githooks/](../../.githooks/), [frontend/eslint.config.js](../../frontend/eslint.config.js) — rustfmt+clippy, ESLint+Prettier+svelte-check, a pre-commit hook, and a `lint` CI job all wired in and verified clean
+
+**Done.** Both halves of Done when verified live via `/verify` (PR [#1](https://github.com/NabilJint/echoflow/pull/1), run [33253968928](https://github.com/NabilJint/echoflow/actions/runs/33253968928), all green): `AGENTS.md` reflects the real stack, lint/format/pre-commit run clean, and the pre-commit hook + CI lint job were both proven to actually block bad commits/PRs, not just pass when everything's already fine. PR not yet merged to `main`.
 
 ### 3. Local data model · needs a decision
 Everything the app remembers on disk: user settings (hotkeys, languages, model choice), downloaded model registry, no transcript history by default (privacy first). Fully local, no server, no account.

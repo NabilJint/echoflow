@@ -8,3 +8,7 @@ license.workspace = true
 cpal = "0.15"
 rubato = "0.15"
 thiserror = "2"
+
+[[example]]
+name = "echoflow_audio_smoke"
+path = "examples/smoke.rs"
